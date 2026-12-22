@@ -1,19 +1,146 @@
+<style>
+#nl-scholar{--ink:#183d58;--accent:#096b72;--line:#d8e5e9;margin:1.25rem 0 1.75rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:#f8fbfc;font-family:inherit;color:var(--ink);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+#nl-scholar [hidden]{display:none!important}
+#nl-scholar .gs-top,#nl-scholar .gs-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+#nl-scholar a{color:var(--accent);text-decoration:none}
+#nl-scholar a:hover{text-decoration:underline}
+#nl-scholar .gs-top strong{font-size:1.05em;letter-spacing:.01em}
+#nl-scholar .gs-top a{font-size:.88em;font-weight:bold}
+#nl-scholar .gs-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1.05rem 0;row-gap:1em}
+#nl-scholar .gs-numbers a{display:flex;align-items:center;flex-direction:column;gap:3px;text-decoration:none;color:#526a78;font-size:.9em}
+#nl-scholar .gs-numbers a+a{border-left:1px solid var(--line)}
+#nl-scholar .gs-numbers b{font-weight:650;line-height:1.15;font-size:2em;color:var(--ink)}
+#nl-scholar .gs-numbers a:hover b{color:var(--accent)}
+#nl-scholar .gs-foot{color:#526a78;font-size:.85em;border-top:1px solid var(--line);padding-top:.75rem}
+#nl-scholar button{font:inherit;font-weight:600;background:none;border:0;cursor:pointer;color:var(--accent);padding:.2em 0}
+#nl-scholar .gs-plot{display:flex;gap:.45em;overflow-x:auto;padding:.85em 0 .2em}
+#nl-scholar .gs-year{display:flex;flex:1 0 42px;align-items:center;justify-content:flex-end;flex-direction:column;gap:5px;font-size:.84em}
+#nl-scholar .gs-year i{width:68%;max-width:50px;border-radius:4px 4px 0 0;background:#7ab8bb}
+#nl-scholar .gs-year:last-child i{background:var(--accent)}
+#nl-scholar .gs-stamp{font-weight:400}
+.nl-paper-count{display:block;margin:.25rem 0;font-size:.88em}
+@media(max-width:550px){#nl-scholar{padding:.9em}#nl-scholar .gs-numbers{grid-template-columns:repeat(2,1fr)}#nl-scholar .gs-numbers a:nth-child(3){border:0}}
+</style>
+<template id="nl-scholar-template">
+  <section id="nl-scholar" aria-label="Google Scholar statistics">
+    <div class="gs-top"><strong>Google Scholar</strong><a target="_blank" rel="noopener noreferrer">View profile ↗</a></div>
+    <div class="gs-numbers">
+      <a data-key="publications"><b></b>Publications</a>
+      <a data-key="citedby"><b></b>Citations</a>
+      <a data-key="hindex"><b></b>h-index</a>
+      <a data-key="i10index"><b></b>i10-index</a>
+    </div>
+    <div class="gs-foot">
+      <button type="button" aria-controls="nl-citation-chart" aria-expanded="false">Citations by year ▾</button>
+      <span class="gs-stamp"></span>
+    </div>
+    <div id="nl-citation-chart" class="gs-plot" aria-label="Citations by year" hidden></div>
+  </section>
+</template>
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            // var totalCitation = data['citedby']
-            // document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
-    })
+(() => {
+  'use strict';
+  const start = document.getElementById('-research-interests') || document.getElementById('-news');
+  if (!start || document.getElementById('nl-scholar')) return;
+  const root = document.getElementById('nl-scholar-template').content.firstElementChild.cloneNode(true);
+  start.before(root);
+  // Verified starting snapshot, replaced only by a newer successful reading.
+  const initial = {"citedby": 1309, "hindex": 19, "i10index": 22, "publications": 32, "papers": {"Se3iqnhoufwC": 110, "Tyk-4Ss8FVUC": 106, "zYLM7Y9cAGgC": 65}, "years": {"2022": 7, "2023": 49, "2024": 197, "2025": 368, "2026": 602}, "mode": "auto", "author": "Rgm40p8AAAAJ", "updated": "2026-12-22T13:08:35+00:00"};
+  const profile = 'https://scholar.google.com/citations?user=' + initial.author;
+  const endpoint = 'https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json';
+  const storageKey = 'nuolei.scholar.v1.' + initial.author;
+  const format = n => n.toLocaleString('en-US');
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  const stamp = root.querySelector('.gs-stamp');
+  const chart = root.querySelector('.gs-plot');
+  const toggle = root.querySelector('button');
+  const published = [
+    ['10852019','zYLM7Y9cAGgC'],
+    ['S0306261925007603','Se3iqnhoufwC'],
+    ['10185086','Tyk-4Ss8FVUC']
+  ];
+  root.querySelectorAll('a').forEach(link => {
+    link.href = profile;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+  toggle.onclick = () => {
+    chart.hidden = !chart.hidden;
+    toggle.setAttribute('aria-expanded', String(!chart.hidden));
+    toggle.textContent = 'Citations by year ' + (chart.hidden ? '▾' : '▴');
+    if (!chart.hidden) chart.scrollLeft = chart.scrollWidth;
+  };
+  let current = 0;
+  function render(data) {
+    const when = Date.parse(data?.updated);
+    if (!Number.isFinite(when) || when <= current || data.author !== initial.author ||
+        ![data.citedby,data.hindex,data.i10index].every(count) ||
+        !data.hindex || data.hindex ** 2 > data.citedby || data.i10index * 10 > data.citedby ||
+        (data.publications != null && (!count(data.publications) || data.publications < Math.max(data.hindex,data.i10index)))) return false;
+    const years = Object.entries(data.years || {}).filter(([year,n]) => /^\d{4}$/.test(year) && count(n));
+    root.querySelectorAll('[data-key]').forEach(link => {
+      const n = data[link.dataset.key];
+      link.hidden = !count(n);
+      link.querySelector('b').textContent = count(n) ? format(n) : '';
+    });
+    root.querySelector('.gs-numbers').style.gridTemplateColumns = data.publications == null ? 'repeat(3,minmax(0,1fr))' : '';
+    const date = new Intl.DateTimeFormat('en-GB', {
+      day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Singapore'
+    }).format(when);
+    stamp.textContent = (data.mode === 'manual' ? 'Updated manually ' : 'Last synced ') + date + ' SGT';
+    toggle.hidden = !years.length;
+    if (!years.length) {
+      chart.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = 'Citations by year ▾';
+    }
+    chart.replaceChildren();
+    const peak = Math.max(1,...years.map(pair => pair[1]));
+    for (const [year,n] of years) {
+      const col = document.createElement('div');
+      col.className = 'gs-year';
+      const bar = document.createElement('i');
+      bar.style.height = Math.max(n ? 2 : 0,Math.round(n * 90 / peak)) + 'px';
+      col.append(format(n),bar,year);
+      chart.append(col);
+    }
+    if (!chart.hidden) chart.scrollLeft = chart.scrollWidth;
+    document.querySelectorAll('.nl-paper-count').forEach(el => el.remove());
+    for (const [article,key] of published) {
+      const anchor = document.querySelector('.paper-box-text a[href*="' + article + '"]');
+      const n = data.papers?.[key];
+      if (!anchor || !count(n)) continue;
+      const link = document.createElement('a');
+      link.className = 'nl-paper-count';
+      link.href = profile + '&view_op=view_citation&citation_for_view=' + initial.author + ':' + key;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Citations: ' + format(n);
+      (anchor.closest('p') || anchor).after(link);
+    }
+    current = when;
+    return true;
+  }
+  render(initial);
+  if (location.protocol === 'file:') return;
+  try { render(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+  let lastCheck = 0;
+  const interval = 10 * 60 * 1000;
+  async function refresh() {
+    if (document.hidden || Date.now() - lastCheck < interval - 1000) return;
+    lastCheck = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),12000);
+    try {
+      const r = await fetch(endpoint, {cache:'no-store',signal:controller.signal,credentials:'omit'});
+      if (!r.ok) return;
+      const stats = await r.json();
+      if (render(stats)) localStorage.setItem(storageKey,JSON.stringify(stats));
+    } catch { /* Leave the last verified reading and its original timestamp visible. */ }
+    finally { clearTimeout(timer); }
+  }
+  refresh();
+  setInterval(refresh,interval);
+  document.addEventListener('visibilitychange',refresh);
+})();
 </script>
