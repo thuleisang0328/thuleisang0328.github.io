@@ -13,7 +13,7 @@ I lead the editorial teams for two special issues and one research topic.
 
 ## Journal Peer Review
 
-I have served as an independent reviewer for **61 journals** across **10 publishers**.
+I have served as an independent reviewer for **62 journals** across **10 publishers**.
 
 <small>2026 Journal Citation Reports · 2025 Journal Impact Factor (JIF) · Best JIF quartile across subject categories</small>
 
@@ -57,11 +57,12 @@ I have served as an independent reviewer for **61 journals** across **10 publish
 </details>
 
 <details style="border-bottom:1px solid #dbe3e9">
-<summary style="cursor:pointer;padding:.66em .2em"><strong>MDPI</strong> <small>(9 journals)</small></summary>
+<summary style="cursor:pointer;padding:.66em .2em"><strong>MDPI</strong> <small>(10 journals)</small></summary>
 <table aria-label="MDPI journals" style="width:100%;font-variant-numeric:tabular-nums">
 <thead><tr><th scope="col">Journal</th><th scope="col" style="width:4em">JCR</th><th scope="col" style="width:4em">JIF</th></tr></thead>
 <tbody>
 <tr><td>Sustainability</td><td>Q2</td><td>4.1</td></tr>
+<tr><td>Energies</td><td>Q3</td><td>3.9</td></tr>
 <tr><td>Processes</td><td>Q3</td><td>3.4</td></tr>
 <tr><td>World Electric Vehicle Journal</td><td>Q2</td><td>3.3</td></tr>
 <tr><td>Vehicles</td><td>Q2</td><td>3.2</td></tr>
