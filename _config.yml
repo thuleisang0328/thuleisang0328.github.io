@@ -1,54 +1,22 @@
 # Site Settings
-title                    : "Nuo Lei"
-description              : "Research Fellow"
-repository               : "thuleisang0328/thuleisang.github.io"
-google_scholar_stats_use_cdn : true
-
-# google analytics
-# google_analytics_id      : 
-
-# SEO Related
-google_site_verification : 
-bing_site_verification   : 
-baidu_site_verification  : 
+title: "Nuo Lei"
+description: "Nuo Lei is a Research Fellow at the National University of Singapore working on reinforcement learning, intelligent vehicles, and energy management."
+url: "https://thuleisang0328.github.io"
+repository: "thuleisang0328/thuleisang0328.github.io"
+google_scholar_stats_use_cdn: true
 
 # Site Author
 author:
-  name             : "Nuo Lei"
-  avatar           : "images/LNpic_new.png"
-  bio              : "Research Fellow <br>National University of Singapore <br>Ph.D., Tsinghua University"
-  location         : "Singapore"
-  employer         : "National University of Singapore"
-  pubmed           : 
-  googlescholar    : "https://scholar.google.com/citations?user=Rgm40p8AAAAJ"
-  email            : "lein21@mails.tsinghua.edu.cn"
-  researchgate     : "https://www.researchgate.net/profile/Nuo-Lei-2"
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         :
-  foursquare       :
-  github           : "thuleisang0328"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      :
-  linkedin         : 
-  dblp             : 
-  orcid            : "https://orcid.org/0000-0001-8731-7497"
-  pinterest        :
-  soundcloud       :
-  stackoverflow    :
-  steam            :
-  tumblr           :
-  twitter          : 
-  vine             :
-  weibo            :
-  xing             :
-  youtube          :
-  wikipedia        :
+  name: "Nuo Lei"
+  avatar: "images/LNpic_new.png"
+  bio: "Research Fellow<br>National University of Singapore<br>Ph.D., Tsinghua University"
+  location: "Singapore"
+  email: "reynolds_99@nus.edu.sg"
+  email_personal: "reynolds_99@foxmail.com"
+  googlescholar: "https://scholar.google.com/citations?user=Rgm40p8AAAAJ"
+  researchgate: "https://www.researchgate.net/profile/Nuo-Lei-2"
+  orcid: "https://orcid.org/0000-0001-8731-7497"
+  github: "thuleisang0328"
 
 
 # Reading Files
