@@ -16,9 +16,6 @@
   <div class="author__urls-wrapper">
     <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
     <ul class="author__urls social-icons">
-      {% if site.description %}
-        <li><div style="white-space: normal; margin-bottom: 1em;">{{ site.description }}</div></li>
-      {% endif %}
       {% if author.location %}
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.location }}</li>
       {% endif %}
@@ -29,7 +26,10 @@
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> Website</a></li>
       {% endif %}
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Email</a></li>
+        <li><a href="mailto:{{ author.email | escape }}" title="{{ author.email | escape }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> NUS Email</a></li>
+      {% endif %}
+      {% if author.email_personal %}
+        <li><a href="mailto:{{ author.email_personal | escape }}" title="{{ author.email_personal | escape }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Personal Email</a></li>
       {% endif %}
       {% if author.keybase %}
         <li><a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i> Keybase</a></li>
@@ -65,7 +65,7 @@
         <li><a href="https://bitbucket.org/{{ author.bitbucket }}"><i class="fab fa-fw fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
       {% endif %}
       {% if author.github %}
-        <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i> Github</a></li>
+        <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
       {% endif %}
       {% if author.stackoverflow %}
         <li><a href="https://www.stackoverflow.com/users/{{ author.stackoverflow }}"><i class="fab fa-fw fa-stack-overflow" aria-hidden="true"></i> Stackoverflow</a></li>
@@ -124,7 +124,10 @@
         <a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i></a>
       {% endif %}
       {% if author.email %}
-        <a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i></a>
+        <a href="mailto:{{ author.email | escape }}" title="{{ author.email | escape }}" aria-label="NUS Email" style="display: block; font-size: 0.55em; padding: 0.35em 0; white-space: nowrap;"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> NUS</a>
+      {% endif %}
+      {% if author.email_personal %}
+        <a href="mailto:{{ author.email_personal | escape }}" title="{{ author.email_personal | escape }}" aria-label="Personal Email" style="display: block; font-size: 0.55em; padding: 0.35em 0; white-space: nowrap;"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Personal</a>
       {% endif %}
       {% if author.keybase %}
         <a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i></a>
