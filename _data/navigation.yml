@@ -4,7 +4,7 @@ main:
     url: "/#-introduction"
 
   - title: "Research Interests"
-    url: "/#-research-interests"  
+    url: "/#-research-interests"
 
   - title: "News"
     url: "/#-news"
@@ -15,11 +15,11 @@ main:
   - title: "Honors and Awards"
     url: "/#-honors-and-awards"
 
-  - title: "Reviewers"
-    url: "/#-reviewers"
+  - title: "Academic Service"
+    url: "/#-academic-service"
 
-  - title: "Educations"
-    url: "/#-educations"
+  - title: "Education and Employment"
+    url: "/#-education-and-employment"
 
-  - title: "Internships"
-    url: "/#-internships"
+  - title: "Internship"
+    url: "/#-internship"
