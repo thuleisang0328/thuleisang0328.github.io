@@ -53,4 +53,4 @@ In *IEEE Transactions on Vehicular Technology*
 - Zhang H, **Lei N**, Chen B, et al. Data-driven predictive energy consumption minimization strategy for connected plug-in hybrid electric vehicles. *Energy*, 2023, 283:128514.
 - **Lei N**, Zhang H, Wang H, et al. An Improved Co-Optimization of Component Sizing and Energy Management for Hybrid Powertrains Interacting With High-fidelity Model. *IEEE Transactions on Vehicular Technology*, 2023, 72:15585-15596.
 - Zhang H, Liu S, **Lei N**, et al. Learning-based supervisory control of dual mode engine-based hybrid electric vehicle with reliance on multivariate trip information. *Energy Conversion and Management*, 2022, 257:115450.
-- More publications can be found on my [Google Scholar](https://thuleisang0328.github.io/thuleisang.github.io/) or [ResearchGate](https://www.researchgate.net/profile/Nuo-Lei-2).
+- More publications can be found on my [Google Scholar](https://scholar.google.com/citations?user=Rgm40p8AAAAJ&hl=zh-CN) or [ResearchGate](https://www.researchgate.net/profile/Nuo-Lei-2).
